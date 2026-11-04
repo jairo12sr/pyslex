@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Psylex - Centro Integral de Atención Psicología y Legal en San Juan de Lurigancho. Atención a costo social, acompañamiento profesional para cada etapa.">
+  <title>PSYLEX | Centro Integral de Atención Psicológica y Legal</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              800: '#0c4a6e',
+              900: '#0f172a',
+            },
+            teal: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+            },
+            limeAccent: '#c8ff3d',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Manrope', 'sans-serif'],
+          },
+          animation: {
+            'pulse-subtle': 'pulseSubtle 2.5s infinite ease-in-out',
+          },
+          keyframes: {
+            pulseSubtle: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '50%': { transform: 'scale(1.04)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados para animaciones Kowalski & Glassmorphism */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- BOTÓN FLOTANTE WHATSAPP CON PULSO -->
+  <a href="https://wa.me/51922465648?text=Hola%20PSYLEX,%20deseo%20agendar%20una%20consulta" target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 animate-pulse-subtle flex items-center gap-2 group" aria-label="Contacto por WhatsApp">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+    </svg>
+    <span class="hidden md:inline font-bold text-sm pr-1">Agenda por WhatsApp</span>
+  </a>
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-slate-200/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#portada" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-teal-500 text-white flex items-center justify-center font-display font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
+          P
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-xl text-slate-900 tracking-tight leading-none">PSYLEX</span>
+          <span class="text-[10px] uppercase font-bold tracking-widest text-teal-600 mt-1">Psicología & Area Legal</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-600">
+        <a href="#equipo" class="hover:text-brand-600 transition-colors">Especialistas</a>
+        <a href="#servicios" class="hover:text-brand-600 transition-colors">Servicios & Tarifas</a>
+        <a href="#test" class="hover:text-brand-600 transition-colors">Pre-evaluación</a>
+        <a href="#testimonios" class="hover:text-brand-600 transition-colors">Opiniones</a>
+        <a href="#ubicacion" class="hover:text-brand-600 transition-colors">Ubicación</a>
+        <a href="#faq" class="hover:text-brand-600 transition-colors">FAQ</a>
+      </nav>
+
+      <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 bg-slate-900 hover:bg-brand-700 text-white text-xs uppercase font-bold px-5 py-3 rounded-xl transition-all duration-200 active:scale-95 shadow-md hover:shadow-lg">
+        Reservar Consulta
+      </a>
+    </div>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- 1. PORTADA (HERO SECTION) -->
+    <section id="portada" class="relative bg-gradient-to-b from-brand-50 via-white to-slate-50 py-16 lg:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100/80 border border-teal-200 text-teal-800 text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-teal-500 animate-ping"></span>
+              Atención Presencial en SJL y Virtual
+            </div>
+            
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
+              Salud mental y respaldo legal en <span class="bg-gradient-to-r from-brand-600 to-teal-600 bg-clip-text text-transparent">un solo lugar.</span>
+            </h1>
+
+            <p class="text-lg text-slate-600 max-w-2xl leading-relaxed">
+              En <strong class="text-slate-800">PSYLEX</strong> combinamos contención psicológica empática y asesoría legal especializada en Derecho de Familia para proteger tu tranquilidad y la de tus seres queridos.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+              <a href="#contacto" class="inline-flex justify-center items-center gap-3 bg-brand-600 hover:bg-brand-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-brand-500/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 text-base">
+                Agendar Cita (Desde S/ 15)
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+              <a href="#test" class="inline-flex justify-center items-center gap-2 bg-white hover:bg-slate-100 text-slate-700 font-bold px-7 py-4 rounded-xl border border-slate-300 transition-all duration-200 active:scale-95 text-base">
+                Hacer Test de Orientación
+              </a>
+            </div>
+
+            <!-- Features Rápidos -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 text-slate-700 text-xs sm:text-sm font-semibold">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-bold">🧠</div>
+                <span>Escucha empática</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center font-bold">❤️</div>
+                <span>Orientación humana</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">⚖️</div>
+                <span>Protección legal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Imagen Hero con marco refinado -->
+          <div class="lg:col-span-5 reveal-on-scroll">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <div class="absolute -inset-2 bg-gradient-to-r from-teal-400 to-brand-500 rounded-3xl blur-xl opacity-30"></div>
+              <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" alt="Consulta Psicológica y Legal en PSYLEX" class="w-full h-[450px] object-cover object-top opacity-95">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-6 inset-x-6 text-white">
+                  <div class="inline-block bg-teal-500 text-slate-950 text-xs font-black uppercase px-3 py-1 rounded-md mb-2">Gran Apertura</div>
+                  <p class="font-display font-bold text-xl">Atención a Costo Social</p>
+                  <p class="text-xs text-slate-300">San Juan de Lurigancho · Lima, Perú</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PERFIL PROFESIONAL -->
+    <section id="equipo" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+          <span class="text-teal-600 font-bold uppercase tracking-widest text-xs">Respaldo Técnico & Ético</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Profesionales comprometidos con tu bienestar</h2>
+          <p class="text-slate-600 mt-4">Un enfoque interdisciplinario para abordar de forma integral los retos psicológicos y los procesos legales del entorno familiar.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          
+          <!-- Perfil Psicología -->
+          <div class="glass-card rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-slate-200/80 reveal-on-scroll">
+            <div class="flex items-start gap-5">
+              <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=300&auto=format&fit=crop" alt="Psicóloga Clínica PSYLEX" class="w-24 h-24 rounded-2xl object-cover shadow-md border-2 border-teal-500">
+              <div>
+                <span class="inline-block bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-1 rounded-md mb-1">Área Psicológica</span>
+                <h3 class="font-display text-xl font-bold text-slate-900">Equipo Clínico Especializado</h3>
+                <p class="text-xs font-bold text-slate-500">C.Ps.P. Habilitados</p>
+              </div>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600 border-t border-slate-100 pt-5">
+              <li class="flex items-center gap-2"><span class="text-teal-500 font-bold">✓</span> Evaluaciones e intervención en niños, adolescentes y adultos.</li>
+              <li class="flex items-center gap-2"><span class="text-teal-500 font-bold">✓</span> Acompañamiento especializado en condiciones TEA y TDAH.</li>
+              <li class="flex items-center gap-2"><span class="text-teal-500 font-bold">✓</span> Terapia de pareja, pautas de crianza y contención emocional.</li>
+            </ul>
+          </div>
+
+          <!-- Perfil Abogado -->
+          <div class="glass-card rounded-2xl p-8 hover:shadow-xl transition-all duration-300 border border-slate-200/80 reveal-on-scroll">
+            <div class="flex items-start gap-5">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=300&auto=format&fit=crop" alt="Abogado Especialista Derecho de Familia" class="w-24 h-24 rounded-2xl object-cover shadow-md border-2 border-brand-500">
+              <div>
+                <span class="inline-block bg-brand-100 text-brand-800 text-xs font-bold px-2.5 py-1 rounded-md mb-1">Área Legal</span>
+                <h3 class="font-display text-xl font-bold text-slate-900">Asesoría Jurídica de Familia</h3>
+                <p class="text-xs font-bold text-slate-500">CAL / CALM Habilitados</p>
+              </div>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600 border-t border-slate-100 pt-5">
+              <li class="flex items-center gap-2"><span class="text-brand-500 font-bold">✓</span> Consultas en alimentos, tenencia y régimen de visitas.</li>
+              <li class="flex items-center gap-2"><span class="text-brand-500 font-bold">✓</span> Violencia familiar y medidas de protección.</li>
+              <li class="flex items-center gap-2"><span class="text-brand-500 font-bold">✓</span> Conciliaciones extrajudiciales y acompañamiento en juicios.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICIOS Y TARIFAS SOCIALES -->
+    <section id="servicios" class="py-20 bg-slate-900 text-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+          <span class="text-teal-400 font-bold uppercase tracking-widest text-xs">Tarifas Transparentes</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-2">Atención a Costo Social</h2>
+          <p class="text-slate-400 mt-4">Promociones especiales por apertura para brindar apoyo profesional accesible en San Juan de Lurigancho.</p>
+        </div>
+
+        <!-- TARJETAS DE TARIFAS DESTACADAS -->
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+          
+          <!-- Tarifa Psicología -->
+          <div class="bg-slate-800/80 rounded-3xl p-8 border border-teal-500/30 hover:border-teal-400 transition-all duration-300 reveal-on-scroll">
+            <div class="flex justify-between items-start mb-6">
+              <div>
+                <span class="text-xs font-bold text-teal-400 uppercase tracking-wider">Área Psicológica</span>
+                <h3 class="font-display text-2xl font-bold text-white mt-1">Consulta Psicológica</h3>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-slate-400 block">Desde</span>
+                <span class="font-display text-4xl font-extrabold text-teal-400">S/ 15</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 border-t border-slate-700/60 pt-6">
+              <div class="flex justify-between text-sm py-2 border-b border-slate-700/40">
+                <span class="text-slate-300">Psicología Niños</span>
+                <span class="font-bold text-white">S/ 15</span>
+              </div>
+              <div class="flex justify-between text-sm py-2 border-b border-slate-700/40">
+                <span class="text-slate-300">Adolescentes y Adultos</span>
+                <span class="font-bold text-white">S/ 20</span>
+              </div>
+              <div class="flex justify-between text-sm py-2">
+                <span class="text-slate-300">Atención a Domicilio</span>
+                <span class="font-bold text-teal-400">Según zona</span>
+              </div>
+            </div>
+            <a href="#contacto" class="mt-8 w-full block text-center bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-3.5 rounded-xl transition-colors">Agendar Psicología</a>
+          </div>
+
+          <!-- Tarifa Legal -->
+          <div class="bg-slate-800/80 rounded-3xl p-8 border border-sky-500/30 hover:border-sky-400 transition-all duration-300 reveal-on-scroll">
+            <div class="flex justify-between items-start mb-6">
+              <div>
+                <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Área Legal</span>
+                <h3 class="font-display text-2xl font-bold text-white mt-1">Asesoría Jurídica</h3>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-slate-400 block">Desde</span>
+                <span class="font-display text-4xl font-extrabold text-sky-400">S/ 15</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 border-t border-slate-700/60 pt-6">
+              <div class="flex justify-between text-sm py-2 border-b border-slate-700/40">
+                <span class="text-slate-300">Consulta Legal Virtual</span>
+                <span class="font-bold text-white">S/ 15</span>
+              </div>
+              <div class="flex justify-between text-sm py-2 border-b border-slate-700/40">
+                <span class="text-slate-300">Consulta Legal Presencial</span>
+                <span class="font-bold text-white">S/ 20</span>
+              </div>
+              <div class="flex justify-between text-sm py-2">
+                <span class="text-slate-300">Consulta Legal a Domicilio</span>
+                <span class="font-bold text-sky-400">Según zona</span>
+              </div>
+            </div>
+            <a href="#contacto" class="mt-8 w-full block text-center bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3.5 rounded-xl transition-colors">Agendar Asesoría Legal</a>
+          </div>
+
+        </div>
+
+        <!-- DETALLE DE ESPECIALIDADES -->
+        <h3 class="font-display text-2xl font-bold text-center text-white mb-8 reveal-on-scroll">Especialidades del Centro PSYLEX</h3>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 reveal-on-scroll">
+            <div class="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-xl mb-4">👶</div>
+            <h4 class="font-display text-lg font-bold text-white">Psicología Infantil</h4>
+            <p class="text-xs text-slate-400 mt-2">Atención ante miedos, ansiedad, berrinches frecuentes o problemas para relacionarse.</p>
+          </div>
+
+          <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 reveal-on-scroll">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold text-xl mb-4">🧩</div>
+            <h4 class="font-display text-lg font-bold text-white">Acompañamiento TEA y TDAH</h4>
+            <p class="text-xs text-slate-400 mt-2">Orientación y estrategias de autorregulación, atención y habilidades sociales para colegio y hogar.</p>
+          </div>
+
+          <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 reveal-on-scroll">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xl mb-4">🙋‍♂️</div>
+            <h4 class="font-display text-lg font-bold text-white">Psicología Adolescentes</h4>
+            <p class="text-xs text-slate-400 mt-2">Espacio de contención para cambios emocionales, autoestima y toma de decisiones.</p>
+          </div>
+
+          <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 reveal-on-scroll">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xl mb-4">🌱</div>
+            <h4 class="font-display text-lg font-bold text-white">Terapia para Adultos</h4>
+            <p class="text-xs text-slate-400 mt-2">Manejo del estrés, depresión, desánimo y herramientas ante procesos de cambio laboral o personal.</p>
+          </div>
+
+          <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 reveal-on-scroll">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xl mb-4">🏡</div>
+            <h4 class="font-display text-lg font-bold text-white">Orientación Familiar & Crianza</h4>
+            <p class="text-xs text-slate-400 mt-2">Estrategias para poner límites con amor, mejorar la comunicación y resolver conflictos en casa.</p>
+          </div>
+
+          <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50 reveal-on-scroll">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xl mb-4">⚖️</div>
+            <h4 class="font-display text-lg font-bold text-white">Derecho de Familia</h4>
+            <p class="text-xs text-slate-400 mt-2">Asesoría clara y transparente para trámites legales, demandas de alimentos y acuerdos familiares.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. TEST INTERACTIVO DE PRE-EVALUACIÓN -->
+    <section id="test" class="py-20 bg-teal-50/50">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-10 reveal-on-scroll">
+          <span class="text-teal-700 font-bold uppercase tracking-widest text-xs">Orientación Inmediata</span>
+          <h2 class="font-display text-3xl font-extrabold text-slate-900 mt-1">Cuestionario Breve de Pre-Evaluación</h2>
+          <p class="text-slate-600 text-sm mt-2">Responde estas 2 preguntas sencillas para orientarte sobre qué área de PSYLEX se ajusta mejor a tu necesidad actual.</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-8 shadow-xl border border-teal-200/60 reveal-on-scroll" id="quizContainer">
+          
+          <!-- PASO 1 -->
+          <div id="step1" class="space-y-6">
+            <span class="text-xs font-bold text-teal-600 uppercase tracking-widest block">Paso 1 de 2: Persona afectada</span>
+            <h3 class="font-display text-xl font-bold text-slate-900">¿Para quién estás buscando orientación o apoyo?</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <button onclick="setQuizAnswer('persona', 'un nino', 2)" class="text-left p-4 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 font-semibold text-slate-700 transition-all">
+                👶 Para un niño (3 a 12 años)
+              </button>
+              <button onclick="setQuizAnswer('persona', 'un adolescente', 2)" class="text-left p-4 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 font-semibold text-slate-700 transition-all">
+                🙋‍♂️ Para un adolescente (13 a 17 años)
+              </button>
+              <button onclick="setQuizAnswer('persona', 'mi mismo o un adulto', 2)" class="text-left p-4 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 font-semibold text-slate-700 transition-all">
+                👨‍👩‍👧 Para mí o un adulto
+              </button>
+              <button onclick="setQuizAnswer('persona', 'un tramite legal de familia', 2)" class="text-left p-4 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 font-semibold text-slate-700 transition-all">
+                ⚖️ Requiero asesoría legal directa
+              </button>
+            </div>
+          </div>
+
+          <!-- PASO 2 (Oculto por defecto) -->
+          <div id="step2" class="space-y-6 hidden">
+            <span class="text-xs font-bold text-teal-600 uppercase tracking-widest block">Paso 2 de 2: Motivo principal</span>
+            <h3 class="font-display text-xl font-bold text-slate-900">¿Cuál es la principal dificultad que deseas resolver?</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <button onclick="finishQuiz('Emociones, estrés o ansiedad')" class="text-left p-4 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 font-semibold text-slate-700 transition-all">
+                ❤️ Manejo de emociones, desánimo o ansiedad
+              </button>
+              <button onclick="finishQuiz('Conducta, limites o pautas de crianza')" class="text-left p-4 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 font-semibold text-slate-700 transition-all">
+                🧩 Conducta, berrinches o atención (TEA/TDAH)
+              </button>
+              <button onclick="finishQuiz('Conflictos de pareja o familia')" class="text-left p-4 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 font-semibold text-slate-700 transition-all">
+                🏡 Comunicación familiar o conflictos en casa
+              </button>
+              <button onclick="finishQuiz('Pension de alimentos o regimen de visitas')" class="text-left p-4 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 font-semibold text-slate-700 transition-all">
+                📜 Alimentos, custodia o conciliación legal
+              </button>
+            </div>
+          </div>
+
+          <!-- RESULTADO DEL TEST -->
+          <div id="quizResult" class="space-y-6 hidden text-center py-4">
+            <div class="w-16 h-16 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center text-3xl mx-auto">✓</div>
+            <h3 class="font-display text-2xl font-bold text-slate-900">¡Evaluación completada!</h3>
+            <p class="text-slate-600 text-sm max-w-md mx-auto" id="quizSummaryText">Hemos preparado tu recomendación para la atención en PSYLEX.</p>
+            <a id="quizWspBtn" href="#" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-xl transition-all shadow-lg">
+              Enviar resultado y agendar cita por WhatsApp
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TESTIMONIOS Y PRUEBA SOCIAL -->
+    <section id="testimonios" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+          <span class="text-teal-600 font-bold uppercase tracking-widest text-xs">Confianza y Cercanía</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Lo que dicen las familias que confían en nosotros</h2>
+          <p class="text-slate-600 mt-4">Juntos por personas más fuertes y familias más tranquilas.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 reveal-on-scroll">
+            <div class="flex text-amber-400 mb-3 text-sm">★★★★★</div>
+            <p class="text-slate-700 text-sm italic mb-4">"La orientación en pautas de crianza para mi hijo con TDAH nos devolvió la tranquilidad en casa. Excelente trato y profesionales muy humanos."</p>
+            <div class="font-bold text-slate-900 text-sm">María R.</div>
+            <div class="text-xs text-slate-500">San Juan de Lurigancho</div>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 reveal-on-scroll">
+            <div class="flex text-amber-400 mb-3 text-sm">★★★★★</div>
+            <p class="text-slate-700 text-sm italic mb-4">"Acudí por una consulta legal sobre régimen de visitas y el abogado me explicó todo sin rodeos y a un costo muy accesible."</p>
+            <div class="font-bold text-slate-900 text-sm">Carlos M.</div>
+            <div class="text-xs text-slate-500">Consulta Presencial</div>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 reveal-on-scroll">
+            <div class="flex text-amber-400 mb-3 text-sm">★★★★★</div>
+            <p class="text-slate-700 text-sm italic mb-4">"Gracias a las sesiones de psicología para mi hija adolescente notamos un cambio positivo en su autoestima y comunicación."</p>
+            <div class="font-bold text-slate-900 text-sm">Elena V.</div>
+            <div class="text-xs text-slate-500">Atención Virtual</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FORMULARIO DE CONTACTO DIRECTO -->
+    <section id="contacto" class="py-20 bg-slate-900 text-white relative">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="text-center mb-12 reveal-on-scroll">
+          <span class="text-teal-400 font-bold uppercase tracking-widest text-xs">Atención Rápida</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2">Agenda tu Cita o Consulta</h2>
+          <p class="text-slate-400 mt-2 text-sm">Completa tus datos y nos pondremos en contacto directo vía WhatsApp.</p>
+        </div>
+
+        <form onsubmit="handleFormSubmit(event)" class="bg-slate-800/90 rounded-3xl p-8 border border-slate-700/80 shadow-2xl space-y-6 reveal-on-scroll">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="formNombre" class="block text-xs font-bold uppercase text-slate-300 mb-2">Nombre Completo</label>
+              <input type="text" id="formNombre" required placeholder="Ej. Ana Torres" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400 text-sm">
+            </div>
+
+            <div>
+              <label for="formTelefono" class="block text-xs font-bold uppercase text-slate-300 mb-2">Teléfono / WhatsApp</label>
+              <input type="tel" id="formTelefono" required placeholder="Ej. 922465648" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400 text-sm">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="formServicio" class="block text-xs font-bold uppercase text-slate-300 mb-2">Servicio Requerido</label>
+              <select id="formServicio" required class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-400 text-sm">
+                <option value="Psicología Infantil (S/ 15)">Psicología Infantil (S/ 15)</option>
+                <option value="Psicología Adolescentes y Adultos (S/ 20)">Psicología Adolescentes y Adultos (S/ 20)</option>
+                <option value="Acompañamiento TEA / TDAH">Acompañamiento TEA / TDAH</option>
+                <option value="Consulta Legal Virtual (S/ 15)">Consulta Legal Virtual (S/ 15)</option>
+                <option value="Consulta Legal Presencial (S/ 20)">Consulta Legal Presencial (S/ 20)</option>
+                <option value="Atención a Domicilio">Atención a Domicilio</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="formModalidad" class="block text-xs font-bold uppercase text-slate-300 mb-2">Modalidad de Preferencia</label>
+              <select id="formModalidad" required class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-teal-400 text-sm">
+                <option value="Presencial en SJL">Presencial en San Juan de Lurigancho</option>
+                <option value="Virtual u Online">Virtual / Online</option>
+                <option value="Visita a Domicilio">A Domicilio</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="formMensaje" class="block text-xs font-bold uppercase text-slate-300 mb-2">Detalles adicionales (Opcional)</label>
+            <textarea id="formMensaje" rows="3" placeholder="Cuéntanos brevemente sobre la consulta..." class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400 text-sm"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-gradient-to-r from-teal-500 to-brand-500 hover:from-teal-400 hover:to-brand-400 text-slate-950 font-extrabold py-4 rounded-xl shadow-lg transition-all text-base uppercase tracking-wider">
+            Enviar Solicitud por WhatsApp
+          </button>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- 7. UBICACIÓN, HORARIOS Y CONTACTO -->
+    <section id="ubicacion" class="py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-5 space-y-6 reveal-on-scroll">
+            <span class="text-teal-600 font-bold uppercase tracking-widest text-xs">Visítanos en Consultorio</span>
+            <h2 class="font-display text-3xl font-extrabold text-slate-900">Ubicación y Horarios de Atención</h2>
+            
+            <div class="space-y-4 text-slate-600 text-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-bold shrink-0">📍</div>
+                <div>
+                  <strong class="text-slate-900 block">Dirección:</strong>
+                  Av. Lloque Yupanqui N.º 147, 2do Piso, San Juan de Lurigancho, Lima, Perú (15412).
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-bold shrink-0">⏰</div>
+                <div>
+                  <strong class="text-slate-900 block">Horario Continuo:</strong>
+                  Lunes a Domingo: 8:00 AM - 8:00 PM
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-bold shrink-0">📞</div>
+                <div>
+                  <strong class="text-slate-900 block">Teléfono / WhatsApp:</strong>
+                  922 465 648 / +51 922 465 648
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-bold shrink-0">✉️</div>
+                <div>
+                  <strong class="text-slate-900 block">Correo Electrónico:</strong>
+                  centropsylex@gmail.com
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mapa Interactivo / Google Maps Embed -->
+          <div class="lg:col-span-7 reveal-on-scroll">
+            <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-slate-200 h-[380px] relative">
+              <iframe 
+                title="Mapa PSYLEX San Juan de Lurigancho"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.637841987588!2d-77.008!3d-11.998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTHCsDU5JzUyLjgiUyA3N8KwMDAnMjguOCJX!5e0!3m2!1ses!2spe!4v1690000000000!5m2!1ses!2spe" 
+                class="w-full h-full border-0" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-12 reveal-on-scroll">
+          <span class="text-teal-600 font-bold uppercase tracking-widest text-xs">Resuelve tus Dudas</span>
+          <h2 class="font-display text-3xl font-extrabold text-slate-900 mt-1">Preguntas Frecuentes</h2>
+        </div>
+
+        <div class="space-y-4" id="faqAccordion">
+          
+          <div class="border border-slate-200 rounded-2xl overflow-hidden reveal-on-scroll">
+            <button onclick="toggleFaq(this)" class="w-full text-left p-5 font-display font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors">
+              <span>¿Qué significa que la atención sea a costo social?</span>
+              <span class="text-teal-600 text-xl font-black">+</span>
+            </button>
+            <div class="hidden p-5 border-t border-slate-100 text-slate-600 text-sm bg-slate-50/50">
+              Significa que ajustamos nuestras tarifas para hacerlas accesibles a las familias de San Juan de Lurigancho sin comprometer la calidad, el rigor técnico y la ética profesional.
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl overflow-hidden reveal-on-scroll">
+            <button onclick="toggleFaq(this)" class="w-full text-left p-5 font-display font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors">
+              <span>¿Realizan visitas a domicilio para las consultas?</span>
+              <span class="text-teal-600 text-xl font-black">+</span>
+            </button>
+            <div class="hidden p-5 border-t border-slate-100 text-slate-600 text-sm bg-slate-50/50">
+              Sí, ofrecemos evaluaciones psicológicas e intervenciones a domicilio, así como consultas legales según la zona de cobertura. La tarifa se ajusta en función a la ubicación.
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl overflow-hidden reveal-on-scroll">
+            <button onclick="toggleFaq(this)" class="w-full text-left p-5 font-display font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors">
+              <span>¿Cómo funciona el acompañamiento en TEA y TDAH?</span>
+              <span class="text-teal-600 text-xl font-black">+</span>
+            </button>
+            <div class="hidden p-5 border-t border-slate-100 text-slate-600 text-sm bg-slate-50/50">
+              Brindamos orientación para comprender las conductas, estrategias de autorregulación emocional, hábitos de organización y coordinación constante con los padres y la institución educativa.
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-2xl overflow-hidden reveal-on-scroll">
+            <button onclick="toggleFaq(this)" class="w-full text-left p-5 font-display font-bold text-slate-900 flex justify-between items-center hover:bg-slate-50 transition-colors">
+              <span>¿Qué casos abarca la asesoría legal de familia?</span>
+              <span class="text-teal-600 text-xl font-black">+</span>
+            </button>
+            <div class="hidden p-5 border-t border-slate-100 text-slate-600 text-sm bg-slate-50/50">
+              Abordamos temas de pensión de alimentos, tenencia compartida o exclusiva, régimen de visitas, filiación y asesoría ante situaciones de conflicto o conciliación.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA (FOOTER) -->
+  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <span class="font-display font-extrabold text-white text-xl tracking-tight">PSYLEX</span>
+          <p class="text-xs text-slate-500 mt-2">Centro Integral de Atención Psicológica y Legal. Bienestar emocional y respaldo legal en un solo lugar.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Redes Sociales</h4>
+          <div class="flex justify-center sm:justify-start gap-4 text-xs">
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="hover:text-teal-400">TikTok @psylex.pe</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-teal-400">Instagram @psylex.pe</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="hover:text-teal-400">Facebook Psylex</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Contacto</h4>
+          <p class="text-xs">Av. Lloque Yupanqui 147, 2do piso, SJL</p>
+          <p class="text-xs mt-1">WhatsApp: 922 465 648</p>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Atención</h4>
+          <p class="text-xs">Lunes a Domingo</p>
+          <p class="text-xs text-teal-400 font-bold mt-1">8:00 AM - 8:00 PM</p>
+        </div>
+      </div>
+      <div class="border-t border-slate-900 pt-6 text-xs text-center text-slate-600">
+        © 2026 PSYLEX Centro Integral de Atención. Todos los derechos reservados. San Juan de Lurigancho, Lima, Perú.
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT DINÁMICO (INTERACTIONS & SCROLL OBSERVER) -->
+  <script>
+    // Reveal on scroll observer (Kowalski motion)
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+    });
+
+    // Cuestionario interactivo logic
+    let quizData = { persona: '', motivo: '' };
+
+    function setQuizAnswer(key, value, nextStep) {
+      quizData[key] = value;
+      document.getElementById('step1').classList.add('hidden');
+      document.getElementById('step2').classList.remove('hidden');
+    }
+
+    function finishQuiz(motivo) {
+      quizData.motivo = motivo;
+      document.getElementById('step2').classList.add('hidden');
+      document.getElementById('quizResult').classList.remove('hidden');
+
+      const summary = `Hola PSYLEX, realicé el test de orientación. Busco atención para *${quizData.persona}* con relación a: *${quizData.motivo}*. Quisiera agendar una consulta.`;
+      document.getElementById('quizSummaryText').innerText = `Orientación recomendada para ${quizData.persona} sobre: ${quizData.motivo}.`;
+      
+      const wspLink = `https://wa.me/51922465648?text=${encodeURIComponent(summary)}`;
+      document.getElementById('quizWspBtn').href = wspLink;
+    }
+
+    // Formulario directo a WhatsApp
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('formNombre').value;
+      const telefono = document.getElementById('formTelefono').value;
+      const servicio = document.getElementById('formServicio').value;
+      const modalidad = document.getElementById('formModalidad').value;
+      const mensaje = document.getElementById('formMensaje').value;
+
+      const texto = `Hola PSYLEX, deseo agendar una consulta.\n\n*Nombre:* ${nombre}\n*Teléfono:* ${telefono}\n*Servicio:* ${servicio}\n*Modalidad:* ${modalidad}\n*Detalles:* ${mensaje || 'Sin detalles adicionales'}`;
+      const url = `https://wa.me/51922465648?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    }
+
+    // Accordion FAQ logic
+    function toggleFaq(button) {
+      const content = button.nextElementSibling;
+      const isHidden = content.classList.contains('hidden');
+      
+      // Close all
+      document.querySelectorAll('#faqAccordion > div > div').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('#faqAccordion button span:last-child').forEach(el => el.innerText = '+');
+
+      if (isHidden) {
+        content.classList.remove('hidden');
+        button.querySelector('span:last-child').innerText = '-';
+      }
+    }
+  </script>
+
+</body>
+</html>
